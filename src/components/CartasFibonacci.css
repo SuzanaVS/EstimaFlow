@@ -1,0 +1,555 @@
+/* Cartas de Planning Poker - Layout em Leque com Arco */
+
+.cartas-fibonacci-container {
+  width: 100%;
+  padding: 2rem 1rem;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  border-radius: 1rem;
+  border: 2px solid #e2e8f0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  min-height: 220px;
+  overflow: visible;
+}
+
+/* Leque de Cartas - Flex com sobreposição */
+.cartas-leque {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  position: relative;
+  gap: 0;
+  padding: 20px;
+  perspective: 1000px;
+}
+
+/* Wrapper da Carta - Sobreposição e rotação em arco */
+.carta-wrapper {
+  position: relative;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: bottom center;
+  margin-left: -45px;
+  z-index: 1;
+}
+
+.carta-wrapper:first-child {
+  margin-left: 0;
+}
+
+/* Rotação progressiva para criar arco */
+.carta-wrapper:nth-child(1) {
+  transform: rotate(-18deg) translateY(15px);
+}
+.carta-wrapper:nth-child(2) {
+  transform: rotate(-13deg) translateY(10px);
+}
+.carta-wrapper:nth-child(3) {
+  transform: rotate(-8deg) translateY(5px);
+}
+.carta-wrapper:nth-child(4) {
+  transform: rotate(-4deg) translateY(2px);
+}
+.carta-wrapper:nth-child(5) {
+  transform: rotate(0deg) translateY(0px);
+}
+.carta-wrapper:nth-child(6) {
+  transform: rotate(4deg) translateY(2px);
+}
+.carta-wrapper:nth-child(7) {
+  transform: rotate(8deg) translateY(5px);
+}
+.carta-wrapper:nth-child(8) {
+  transform: rotate(13deg) translateY(10px);
+}
+.carta-wrapper:nth-child(9) {
+  transform: rotate(18deg) translateY(15px);
+}
+.carta-wrapper:nth-child(10) {
+  transform: rotate(23deg) translateY(20px);
+}
+.carta-wrapper:nth-child(11) {
+  transform: rotate(28deg) translateY(25px);
+}
+.carta-wrapper:nth-child(12) {
+  transform: rotate(33deg) translateY(30px);
+}
+.carta-wrapper:nth-child(13) {
+  transform: rotate(38deg) translateY(35px);
+}
+
+/* Hover - Carta sobe e endireita */
+.carta-wrapper:hover {
+  transform: rotate(0deg) translateY(-30px) scale(1.1) !important;
+  z-index: 100;
+  margin-left: -45px;
+  margin-right: 0;
+}
+
+.carta-wrapper:first-child:hover {
+  margin-left: 0;
+}
+
+/* Carta selecionada - Sobe mais e destaca */
+.carta-wrapper.selecionada {
+  transform: rotate(0deg) translateY(-40px) scale(1.15) !important;
+  z-index: 200;
+  filter: drop-shadow(0 20px 40px rgba(192, 132, 252, 0.5));
+}
+
+/* Botão da Carta */
+.carta {
+  width: 90px;
+  height: 126px;
+  border: none;
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #e2e8f0;
+}
+
+.carta::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    transparent 0%,
+    rgba(192, 132, 252, 0.1) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.carta:hover::before {
+  opacity: 1;
+}
+
+.carta:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: grayscale(0.5);
+}
+
+.carta-selecionada {
+  background: linear-gradient(135deg, #c084fc 0%, #a855f7 100%);
+  border: 3px solid #9333ea;
+  box-shadow: 0 8px 20px rgba(192, 132, 252, 0.5);
+  transform: scale(1.05);
+}
+
+.carta-selecionada::before {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    transparent 100%
+  );
+  opacity: 1;
+}
+
+/* Valor da Carta (texto sempre visível) */
+.carta-valor {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #1f2937;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 2;
+  user-select: none;
+}
+
+.carta-selecionada .carta-valor {
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Imagem da Carta (fundo sutil) */
+.carta-imagem {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0.6rem;
+  pointer-events: none;
+  opacity: 0.1;
+  z-index: 1;
+}
+
+/* Animação de pulse para carta selecionada */
+@keyframes cardPulse {
+  0%,
+  100% {
+    box-shadow: 0 8px 20px rgba(192, 132, 252, 0.5);
+  }
+  50% {
+    box-shadow: 0 8px 30px rgba(192, 132, 252, 0.7);
+  }
+}
+
+.carta-selecionada {
+  animation: cardPulse 2s ease-in-out infinite;
+}
+
+/* Responsivo */
+@media (max-width: 1024px) {
+  .cartas-fibonacci-container {
+    min-height: 200px;
+  }
+
+  .carta-wrapper {
+    margin-left: -38px;
+  }
+
+  .carta-wrapper:first-child {
+    margin-left: 0;
+  }
+
+  .carta {
+    width: 75px;
+    height: 105px;
+  }
+
+  .carta-wrapper:nth-child(1) {
+    transform: rotate(-16deg) translateY(13px);
+  }
+  .carta-wrapper:nth-child(2) {
+    transform: rotate(-12deg) translateY(9px);
+  }
+  .carta-wrapper:nth-child(3) {
+    transform: rotate(-7deg) translateY(4px);
+  }
+  .carta-wrapper:nth-child(4) {
+    transform: rotate(-3deg) translateY(2px);
+  }
+  .carta-wrapper:nth-child(5) {
+    transform: rotate(0deg) translateY(0px);
+  }
+  .carta-wrapper:nth-child(6) {
+    transform: rotate(3deg) translateY(2px);
+  }
+  .carta-wrapper:nth-child(7) {
+    transform: rotate(7deg) translateY(4px);
+  }
+  .carta-wrapper:nth-child(8) {
+    transform: rotate(12deg) translateY(9px);
+  }
+  .carta-wrapper:nth-child(9) {
+    transform: rotate(16deg) translateY(13px);
+  }
+  .carta-wrapper:nth-child(10) {
+    transform: rotate(20deg) translateY(17px);
+  }
+  .carta-wrapper:nth-child(11) {
+    transform: rotate(24deg) translateY(21px);
+  }
+  .carta-wrapper:nth-child(12) {
+    transform: rotate(28deg) translateY(25px);
+  }
+  .carta-wrapper:nth-child(13) {
+    transform: rotate(32deg) translateY(29px);
+  }
+}
+
+@media (max-width: 768px) {
+  .cartas-fibonacci-container {
+    padding: 1.5rem 0.5rem;
+    min-height: 180px;
+    overflow-x: auto;
+  }
+
+  .cartas-leque {
+    padding: 20px 30px;
+  }
+
+  .carta-wrapper {
+    margin-left: -35px;
+  }
+
+  .carta-wrapper:first-child {
+    margin-left: 0;
+  }
+
+  .carta-wrapper:first-child:hover {
+    margin-left: 0;
+  }
+
+  .carta {
+    width: 60px;
+    height: 84px;
+  }
+
+  .carta-wrapper:nth-child(1) {
+    transform: rotate(-20deg) translateY(12px);
+  }
+  .carta-wrapper:nth-child(2) {
+    transform: rotate(-15deg) translateY(8px);
+  }
+  .carta-wrapper:nth-child(3) {
+    transform: rotate(-10deg) translateY(5px);
+  }
+  .carta-wrapper:nth-child(4) {
+    transform: rotate(-5deg) translateY(2px);
+  }
+  .carta-wrapper:nth-child(5) {
+    transform: rotate(0deg) translateY(0px);
+  }
+  .carta-wrapper:nth-child(6) {
+    transform: rotate(5deg) translateY(2px);
+  }
+  .carta-wrapper:nth-child(7) {
+    transform: rotate(10deg) translateY(5px);
+  }
+  .carta-wrapper:nth-child(8) {
+    transform: rotate(15deg) translateY(8px);
+  }
+  .carta-wrapper:nth-child(9) {
+    transform: rotate(18deg) translateY(10px);
+  }
+  .carta-wrapper:nth-child(10) {
+    transform: rotate(21deg) translateY(12px);
+  }
+  .carta-wrapper:nth-child(11) {
+    transform: rotate(24deg) translateY(14px);
+  }
+  .carta-wrapper:nth-child(12) {
+    transform: rotate(27deg) translateY(16px);
+  }
+  .carta-wrapper:nth-child(13) {
+    transform: rotate(30deg) translateY(18px);
+  }
+
+  .carta-wrapper:hover {
+    transform: rotate(0deg) translateY(-25px) scale(1.08) !important;
+    margin-left: -35px;
+  }
+
+  .carta-wrapper.selecionada {
+    transform: rotate(0deg) translateY(-30px) scale(1.12) !important;
+  }
+
+  .carta-valor {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .cartas-fibonacci-container {
+    padding: 1rem 0.25rem;
+    min-height: 150px;
+    overflow-x: auto;
+  }
+
+  .cartas-leque {
+    padding: 20px 25px;
+  }
+
+  .carta-wrapper {
+    margin-left: -28px;
+  }
+
+  .carta-wrapper:first-child {
+    margin-left: 0;
+  }
+
+  .carta-wrapper:first-child:hover {
+    margin-left: 0;
+  }
+
+  .carta {
+    width: 48px;
+    height: 67px;
+    border-width: 2px;
+  }
+
+  .carta-wrapper:nth-child(1) {
+    transform: rotate(-22deg) translateY(10px);
+  }
+  .carta-wrapper:nth-child(2) {
+    transform: rotate(-16deg) translateY(7px);
+  }
+  .carta-wrapper:nth-child(3) {
+    transform: rotate(-11deg) translateY(4px);
+  }
+  .carta-wrapper:nth-child(4) {
+    transform: rotate(-5deg) translateY(2px);
+  }
+  .carta-wrapper:nth-child(5) {
+    transform: rotate(0deg) translateY(0px);
+  }
+  .carta-wrapper:nth-child(6) {
+    transform: rotate(5deg) translateY(2px);
+  }
+  .carta-wrapper:nth-child(7) {
+    transform: rotate(11deg) translateY(4px);
+  }
+  .carta-wrapper:nth-child(8) {
+    transform: rotate(16deg) translateY(7px);
+  }
+  .carta-wrapper:nth-child(9) {
+    transform: rotate(20deg) translateY(9px);
+  }
+  .carta-wrapper:nth-child(10) {
+    transform: rotate(23deg) translateY(11px);
+  }
+  .carta-wrapper:nth-child(11) {
+    transform: rotate(26deg) translateY(13px);
+  }
+  .carta-wrapper:nth-child(12) {
+    transform: rotate(29deg) translateY(15px);
+  }
+  .carta-wrapper:nth-child(13) {
+    transform: rotate(32deg) translateY(17px);
+  }
+
+  .carta-wrapper:hover {
+    transform: rotate(0deg) translateY(-20px) scale(1.05) !important;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.25));
+    margin-left: -28px;
+  }
+
+  .carta-wrapper.selecionada {
+    transform: rotate(0deg) translateY(-25px) scale(1.08) !important;
+  }
+
+  .carta-valor {
+    font-size: 1.4rem;
+  }
+}
+
+/* Responsividade para tablets */
+@media (max-width: 1024px) {
+  .cartas-leque {
+    height: 350px;
+  }
+
+  .carta-wrapper {
+    width: 120px;
+    height: 170px;
+  }
+
+  .carta-wrapper:nth-child(1) {
+    transform: rotate(-54deg) translateY(-150px);
+  }
+  .carta-wrapper:nth-child(2) {
+    transform: rotate(-36deg) translateY(-150px);
+  }
+  .carta-wrapper:nth-child(3) {
+    transform: rotate(-18deg) translateY(-150px);
+  }
+  .carta-wrapper:nth-child(4) {
+    transform: rotate(0deg) translateY(-150px);
+  }
+  .carta-wrapper:nth-child(5) {
+    transform: rotate(18deg) translateY(-150px);
+  }
+  .carta-wrapper:nth-child(6) {
+    transform: rotate(36deg) translateY(-150px);
+  }
+  .carta-wrapper:nth-child(7) {
+    transform: rotate(54deg) translateY(-150px);
+  }
+  .carta-wrapper:nth-child(8) {
+    transform: rotate(72deg) translateY(-150px);
+  }
+  .carta-wrapper:nth-child(9) {
+    transform: rotate(90deg) translateY(-150px);
+  }
+  .carta-wrapper:nth-child(10) {
+    transform: rotate(108deg) translateY(-150px);
+  }
+  .carta-wrapper:nth-child(11) {
+    transform: rotate(126deg) translateY(-150px);
+  }
+  .carta-wrapper:nth-child(12) {
+    transform: rotate(144deg) translateY(-150px);
+  }
+  .carta-wrapper:nth-child(13) {
+    transform: rotate(162deg) translateY(-150px);
+  }
+
+  .carta-wrapper.selecionada {
+    width: 150px;
+    height: 220px;
+  }
+}
+
+/* Responsividade para mobile */
+@media (max-width: 768px) {
+  .cartas-fibonacci-container {
+    min-height: 400px;
+    padding: 20px 10px;
+  }
+
+  .cartas-leque {
+    height: 300px;
+  }
+
+  .carta-wrapper {
+    width: 100px;
+    height: 140px;
+  }
+
+  .carta-wrapper:nth-child(1) {
+    transform: rotate(-54deg) translateY(-120px);
+  }
+  .carta-wrapper:nth-child(2) {
+    transform: rotate(-36deg) translateY(-120px);
+  }
+  .carta-wrapper:nth-child(3) {
+    transform: rotate(-18deg) translateY(-120px);
+  }
+  .carta-wrapper:nth-child(4) {
+    transform: rotate(0deg) translateY(-120px);
+  }
+  .carta-wrapper:nth-child(5) {
+    transform: rotate(18deg) translateY(-120px);
+  }
+  .carta-wrapper:nth-child(6) {
+    transform: rotate(36deg) translateY(-120px);
+  }
+  .carta-wrapper:nth-child(7) {
+    transform: rotate(54deg) translateY(-120px);
+  }
+  .carta-wrapper:nth-child(8) {
+    transform: rotate(72deg) translateY(-120px);
+  }
+  .carta-wrapper:nth-child(9) {
+    transform: rotate(90deg) translateY(-120px);
+  }
+  .carta-wrapper:nth-child(10) {
+    transform: rotate(108deg) translateY(-120px);
+  }
+  .carta-wrapper:nth-child(11) {
+    transform: rotate(126deg) translateY(-120px);
+  }
+  .carta-wrapper:nth-child(12) {
+    transform: rotate(144deg) translateY(-120px);
+  }
+  .carta-wrapper:nth-child(13) {
+    transform: rotate(162deg) translateY(-120px);
+  }
+
+  .carta-wrapper.selecionada {
+    width: 120px;
+    height: 180px;
+    transform: translate(-50%, -50%) scale(1.1) !important;
+  }
+
+  .cartas-label {
+    font-size: 1.1rem;
+  }
+}

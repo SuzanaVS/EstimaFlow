@@ -1,0 +1,54 @@
+/* === Layout Responsivo para Sala de Votação === */
+
+/* Desktop padrão - 2 colunas */
+.sprint-room-container {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .sprint-room-container {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  /* Ajusta altura dos cards de lista */
+  .sprint-room-stories-list {
+    max-height: 350px !important;
+  }
+
+  .sprint-room-estimations {
+    max-height: 220px !important;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .sprint-room-container {
+    gap: 12px;
+  }
+
+  /* Remove padding extra em mobile */
+  .card.p-4 {
+    padding: 1rem !important;
+  }
+
+  .card.p-3 {
+    padding: 0.75rem !important;
+  }
+
+  /* Ajusta botões para ocupar largura total */
+  .sprint-room-actions .btn {
+    flex: 1 1 auto;
+    min-width: 120px;
+  }
+
+  /* Melhora o layout dos badges */
+  .sprint-room-header {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 12px;
+  }
+}
